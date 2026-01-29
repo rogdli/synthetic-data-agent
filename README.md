@@ -1,10 +1,10 @@
-# 🤖 Synthetic Data Agent with LangGraph
+# Synthetic Data Agent con LangGraph
 
 > Asistente inteligente que genera datasets csv sintéticos a partir de lenguaje natural, orquestado con grafos de agentes.
 
 ![Demo del Proyecto](/image.png) 
 
-## 📋 Descripción
+## Descripción
 
 Este proyecto soluciona la necesidad de obtener datos de prueba realistas ("Dummy Data") de forma rápida. A diferencia de los generadores aleatorios simples, este sistema utiliza un **LLM (Llama 3 vía Groq)** para entender el contexto semántico y un **Motor Determinístico (Faker)** para generar los datos masivamente, garantizando consistencia lógica y privacidad.
 
@@ -17,11 +17,11 @@ La arquitectura está desacoplada utilizando **LangGraph**, permitiendo un flujo
 * **Frontend:** Streamlit
 * **Generación de Datos:** Python Faker + Pandas + NumPy
 
-## ⚙️ Instalación y Uso
+## ⚙️ Instalación y Uso (local)
 
 1.  **Clonar el repositorio:**
     ```bash
-    git clone [https://github.com/TU_USUARIO/synthetic-data-agent.git](https://github.com/TU_USUARIO/synthetic-data-agent.git)
+    git clone [https://github.com/rogdli/synthetic-data-agent.git](https://github.com/rogdli/synthetic-data-agent.git)
     cd synthetic-data-agent
     ```
 
@@ -34,7 +34,7 @@ La arquitectura está desacoplada utilizando **LangGraph**, permitiendo un flujo
 
 3.  **Configurar Variables de Entorno:**
     * Renombrá el archivo `.env.example` a `.env`.
-    * Agregá una API Key de Groq (Gratis en [console.groq.com](https://console.groq.com)).
+    * Agregá una API Key de Groq (gratis en [console.groq.com](https://console.groq.com)).
 
 4.  **Ejecutar la aplicación:**
     ```bash
