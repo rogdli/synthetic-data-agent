@@ -52,7 +52,7 @@ El sistema utiliza un grafo de estados (`StateGraph`) con el siguiente flujo:
 
 ## 💡 Tips para Prompts Efectivos
 
-El agente funciona mejor siendo explícito con las reglas de negocio. Indicaciones sobre cómo pedir datos:
+El agente funciona mejor siendo explícito con las reglas de negocio. Algunas indicaciones sobre cómo pedir datos:
 
 1.  **Definir Listas de Opciones:**
     * En lugar de: *"Genera una categoría de producto"*
@@ -60,11 +60,11 @@ El agente funciona mejor siendo explícito con las reglas de negocio. Indicacion
 
 2.  **Establecer Límites Numéricos:**
     * En lugar de: *"Salarios realistas"*
-    * Mejor: *"Salario anual entre 25000 y 80000"* -> *El sistema forzará estos rangos matemáticamente.*
+    * Mejor: *"Salario anual entre 25000 y 80000"* -> *El sistema va a forzar estos rangos matemáticamente.*
 
 3.  **Fechas Inteligentes:**
-    * Usa la palabra **"Nacimiento"** si pedís edad (el sistema sincronizará ambas).
-    * Usa **"Fecha de Alta/Registro"** para obtener fechas recientes (últimos 5 años).
+    * Usá la palabra **"Nacimiento"** si pedís edad (el sistema sincronizará ambas).
+    * Usá **"Fecha de Alta/Registro"** para obtener fechas recientes (últimos 5 años).
 
 4.  **Contexto Semántico:**
-    * Si pedíss **"Mujeres"** u **"Hombres"**, el sistema ajustará los nombres automáticamente.
+    * Si pedíss **"Mujeres"** u **"Hombres"**, el sistema va a ajustar los nombres automáticamente.
