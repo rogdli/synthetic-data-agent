@@ -21,7 +21,7 @@ La arquitectura está desacoplada utilizando **LangGraph**, permitiendo un flujo
 
 1.  **Clonar el repositorio:**
     ```bash
-    git clone [https://github.com/rogdli/synthetic-data-agent.git](https://github.com/rogdli/synthetic-data-agent.git)
+    git clone https://github.com/rogdli/synthetic-data-agent.git
     cd synthetic-data-agent
     ```
 
