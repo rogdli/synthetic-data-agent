@@ -1,16 +1,11 @@
-"""
-Synthetic Data Agent - Entry Point (LangGraph Version)
-"""
 import streamlit as st
 from dotenv import load_dotenv
 import pandas as pd
 from src.config.settings import settings
 from src.agents.graph import create_graph
 
-# Load environment variables
 load_dotenv()
 
-# Page config
 st.set_page_config(page_title="Synthetic Data Agent", page_icon="🤖", layout="wide")
 
 def main():
@@ -31,7 +26,7 @@ def main():
     # Input Principal
     user_prompt = st.text_area(
         "Describe tu dataset:",
-        placeholder="Ej: Genera 100 clientes con nombre, email, edad y ciudad.",
+        placeholder="Ej: Genera clientes con nombre, email, edad y ciudad.",
         height=100
     )
     
@@ -40,7 +35,6 @@ def main():
             st.error("Por favor describe los datos.")
             return
 
-        # --- AQUÍ ESTÁ LA MAGIA DE LANGGRAPH ---
         agent_app = create_graph()
         
         # Estado inicial
@@ -55,16 +49,16 @@ def main():
         
         with st.spinner("🤖 Los agentes están trabajando..."):
             try:
-                # Ejecutamos el grafo completo
+                # ejecuciónn del grafo completo
                 final_state = agent_app.invoke(initial_state)
                 
-                # Mostrar traza de ejecución (Logs de los agentes)
+                # mostrar traza de ejecución (Logs de los agentes)
                 with status_container:
                     with st.expander("🕵️ Ver traza de ejecución (LangGraph)", expanded=False):
                         for msg in final_state.get("messages", []):
                             st.write(msg)
 
-                # Mostrar Resultados
+                # mostrar Resultados
                 if final_state.get("status") == "completed":
                     st.success("✅ ¡Proceso completado!")
                     

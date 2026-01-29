@@ -5,7 +5,6 @@ from src.generators.faker_engine import FakerEngine
 class TestFakerEngine(unittest.TestCase):
     
     def setUp(self):
-        """Se ejecuta antes de cada test"""
         self.engine = FakerEngine()
 
     def test_generate_simple_data(self):

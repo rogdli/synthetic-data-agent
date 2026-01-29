@@ -4,9 +4,7 @@ import json
 
 class GroqClient:
     def __init__(self):
-        # Asegúrate de tener GROQ_API_KEY en tu .env
         self.client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-        # Usamos Llama3-70b que es excelente para JSON
         self.model = "llama-3.3-70b-versatile"
 
     def generate_schema(self, user_prompt: str, num_rows: int) -> dict:

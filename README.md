@@ -6,7 +6,7 @@
 
 ## Descripción
 
-Este proyecto soluciona la necesidad de obtener datos de prueba realistas ("Dummy Data") de forma rápida. A diferencia de los generadores aleatorios simples, este sistema utiliza un **LLM (Llama 3 vía Groq)** para entender el contexto semántico y un **Motor Determinístico (Faker)** para generar los datos masivamente, garantizando consistencia lógica y privacidad.
+Sirve para obtener datos de prueba realistas ("Dummy Data") de forma rápida. Este sistema utiliza un **LLM (Llama 3 vía Groq)** para entender el contexto semántico y un **Motor Determinístico (Faker)** para generar los datos masivamente, garantizando consistencia lógica y privacidad.
 
 La arquitectura está desacoplada utilizando **LangGraph**, permitiendo un flujo escalable y mantenible.
 

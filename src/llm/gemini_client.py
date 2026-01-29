@@ -11,7 +11,6 @@ class GeminiClient:
         try:
             genai.configure(api_key=settings.GEMINI_API_KEY)
             
-            # Configuración de Seguridad: TODO PERMITIDO
             safety_settings = [
                 {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
                 {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
@@ -33,12 +32,7 @@ class GeminiClient:
             raise
 
     def generate_schema(self, user_prompt: str, num_rows: int) -> dict:
-        """
-        Intenta generar con Gemini. Si falla por CUOTA o ERROR, devuelve un MOCK (Simulación)
-        para permitir que el desarrollo continúe sin bloqueos.
-        """
         
-        # --- PLAN B: DATOS DE RESPALDO (MOCK) ---
         MOCK_SCHEMA = {
             "table_name": "mock_backup_data",
             "description": "⚠️ DATA GENERADA EN MODO RESPALDO (API FALLÓ) ⚠️",
@@ -57,14 +51,12 @@ class GeminiClient:
         print(f"🔄 Intentando conectar con Gemini...")
 
         try:
-            # 1. INTENTO REAL (PLAN A)
             system_prompt = f"""
             Actúa como Data Engineer. Genera JSON para: "{user_prompt}". Filas: {num_rows}.
             Formato OBLIGATORIO: {{"table_name": "str", "columns": [...]}}
             """
             response = self.model.generate_content(system_prompt)
             
-            # Limpieza de respuesta
             text = response.text.strip()
             if text.startswith("```"):
                 text = re.sub(r"^```(?:json)?\s*", "", text)
@@ -74,11 +66,9 @@ class GeminiClient:
             return json.loads(text)
 
         except Exception as e:
-            # 2. CAPTURA DEL ERROR Y ACTIVACIÓN DEL PLAN B
             print(f"⚠️ FALLÓ GEMINI: {str(e)}")
             print("🛡️ ACTIVANDO MODO MOCK (Respuesto) para continuar...")
             return MOCK_SCHEMA
 
     def refine_schema(self, schema: dict, feedback: str) -> dict:
-        # (Dejar igual o implementar similar si se usa)
         pass
