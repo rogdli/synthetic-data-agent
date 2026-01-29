@@ -17,30 +17,6 @@ La arquitectura está desacoplada utilizando **LangGraph**, permitiendo un flujo
 * **Frontend:** Streamlit
 * **Generación de Datos:** Python Faker + Pandas + NumPy
 
-## ⚙️ Instalación y Uso (local)
-
-1.  **Clonar el repositorio:**
-    ```bash
-    git clone https://github.com/rogdli/synthetic-data-agent.git
-    cd synthetic-data-agent
-    ```
-
-2.  **Crear entorno virtual e instalar dependencias:**
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # En Windows: venv\Scripts\activate
-    pip install -r requirements.txt
-    ```
-
-3.  **Configurar Variables de Entorno:**
-    * Renombrá el archivo `.env.example` a `.env`.
-    * Agregá una API Key de Groq (gratis en [console.groq.com](https://console.groq.com)).
-
-4.  **Ejecutar la aplicación:**
-    ```bash
-    streamlit run app.py
-    ```
-
 ## 🧠 Arquitectura del Agente
 
 El sistema utiliza un grafo de estados (`StateGraph`) con el siguiente flujo:
@@ -68,3 +44,27 @@ El agente funciona mejor siendo explícito con las reglas de negocio. Algunas in
 
 4.  **Contexto Semántico:**
     * Si pedíss **"Mujeres"** u **"Hombres"**, el sistema va a ajustar los nombres automáticamente.
+
+## ⚙️ Instalación y Uso LOCAL
+
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone https://github.com/rogdli/synthetic-data-agent.git
+    cd synthetic-data-agent
+    ```
+
+2.  **Crear entorno virtual e instalar dependencias:**
+    ```bash
+    python -m venv venv
+    source venv/bin/activate  # En Windows: venv\Scripts\activate
+    pip install -r requirements.txt
+    ```
+
+3.  **Configurar Variables de Entorno:**
+    * Renombrá el archivo `.env.example` a `.env`.
+    * Agregá una API Key de Groq (gratis en [console.groq.com](https://console.groq.com)).
+
+4.  **Ejecutar la aplicación:**
+    ```bash
+    streamlit run app.py
+    ```
